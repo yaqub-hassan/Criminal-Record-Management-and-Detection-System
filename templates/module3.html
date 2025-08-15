@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notifications</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='module3.css') }}" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <div class="container">
+    <h1><i class="fas fa-bell"></i> Alerts</h1>
+
+    <div class="actions">
+      <button class="btn-clear" onclick="clearNotifications()">
+        <i class="fas fa-trash"></i> Clear All
+      </button>
+      <button class="btn-back" onclick="location.href='{{ url_for('index') }}'">
+        <i class="fas fa-arrow-left"></i> Main Menu
+      </button>
+    </div>
+
+    <ul class="notification-list">
+      {% for alert in alerts %}
+        <li data-id="{{ alert.id }}">
+          <span class="time">{{ alert.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+          <span class="msg">{{ alert.message }}</span>
+          <button class="btn-delete" title="Delete" onclick="deleteAlert({{ alert.id }})">
+            <i class="fas fa-trash"></i>
+          </button>
+        </li>
+      {% else %}
+        <li class="no-notifs">No alerts yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <script>
+    // show a toast message that auto-hides
+    function showToast(message, type='success') {
+      const tc = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.textContent = message;
+      tc.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('visible'));
+      setTimeout(() => {
+        toast.classList.remove('visible');
+        toast.addEventListener('transitionend', () => toast.remove(), { once: true });
+      }, 3000);
+    }
+
+    function clearNotifications() {
+      if (!confirm("Clear all alerts?")) return;
+      fetch('/clear_alerts', { method: 'POST' })
+        .then(res => {
+          if (res.ok) {
+            showToast('All alerts cleared.', 'success');
+            setTimeout(() => location.reload(), 3500);
+          } else {
+            showToast('Failed to clear.', 'error');
+          }
+        })
+        .catch(() => showToast('Server error.', 'error'));
+    }
+
+    function deleteAlert(id) {
+      if (!confirm("Delete this alert?")) return;
+      fetch(`/delete_alert/${id}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            showToast('Deleted successfully.', 'success');
+            const li = document.querySelector(`li[data-id='${id}']`);
+            if (li) li.remove();
+            const ul = document.querySelector('.notification-list');
+            if (ul.children.length === 0) {
+              const empty = document.createElement('li');
+              empty.className = 'no-notifs';
+              empty.textContent = 'No alerts yet.';
+              ul.appendChild(empty);
+            }
+          } else {
+            showToast(data.error || 'Failed to delete.', 'error');
+          }
+        })
+        .catch(() => showToast('Server error.', 'error'));
+    }
+  </script>
+</body>
+</html>

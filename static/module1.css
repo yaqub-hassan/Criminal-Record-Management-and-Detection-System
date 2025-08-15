@@ -1,0 +1,145 @@
+/* static/module1.css */
+
+/* Page background & centering */
+body {
+  background: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+}
+
+/* Main form container */
+.record-container {
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px 25px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* Heading */
+.record-container h1 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+/* Flash messages */
+.flash-container {
+  margin-bottom: 20px;
+}
+.flash {
+  padding: 12px 20px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  font-weight: 500;
+  text-align: center;
+}
+.flash.success {
+  background: #d4edda;
+  color: #155724;
+}
+.flash.danger {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Form groups */
+.record-form .form-group {
+  margin-bottom: 18px;
+}
+.record-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #555;
+}
+.record-form input,
+.record-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #333;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.record-form input:focus,
+.record-form textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0,123,255,0.3);
+}
+
+/* Two-column row */
+.row {
+  display: flex;
+  gap: 20px;
+}
+.half {
+  flex: 1;
+}
+
+/* Button rows */
+.button-row,
+.show-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+/* Main buttons */
+.btn-save,
+.btn-back,
+.btn-show {
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: #fff;
+}
+
+/* Save */
+.btn-save {
+  background: #007bff;
+}
+.btn-save:hover {
+  background: #0056b3;
+}
+
+/* Back */
+.btn-back {
+  background: #6c757d;
+}
+.btn-back:hover {
+  background: #5a6268;
+}
+
+/* Show Victims */
+.btn-show {
+  background: #17a2b8;
+}
+.btn-show:hover {
+  background: #117a8b;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+  }
+  .button-row,
+  .show-row {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,224 @@
+/* static/victims.css */
+
+/* Page & container */
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: #f5f7fa;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 0;
+}
+.container {
+  background: #fff;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 20px 40px;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.container h1 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #2c3e50;
+  text-align: center;
+}
+
+/* Search form */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  justify-content: center;
+}
+.form-group-inline {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 300px;
+}
+.form-group-inline label {
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #333;
+}
+.search-form input[type="text"] {
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccd2d8;
+  border-radius: 6px;
+  transition: border-color 0.3s;
+}
+.search-form input[type="text"]:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+/* Inline buttons */
+.button-row-inline {
+  display: flex;
+  gap: 12px;
+  flex: 0 1 auto;
+}
+.btn-search,
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+  color: #fff;
+}
+
+/* Search & Back colors */
+.btn-search {
+  background: #1abc9c;
+}
+.btn-search:hover {
+  background: #16a085;
+}
+.btn-back {
+  background: #7f8c8d;
+}
+.btn-back:hover {
+  background: #636e72;
+}
+
+/* Table styling */
+.victims-list {
+  overflow-x: auto;
+}
+.victims-list table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+.victims-list th,
+.victims-list td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+.victims-list th {
+  background: #3498db;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.victims-list tr:nth-child(even) {
+  background: #f9f9f9;
+}
+.victims-list tr:hover {
+  background: #eaf6fc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-form {
+    flex-direction: column;
+  }
+  .button-row-inline {
+    justify-content: center;
+  }
+  .victims-list table {
+    min-width: unset;
+  }
+}
+
+/* Row-delete button */
+.btn-row-delete {
+  background: transparent;
+  border: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  transition: color 0.2s;
+}
+.btn-row-delete:hover {
+  color: #c0392b;
+}
+
+/* Delete-all button */
+.btn-delete-all {
+  background: #e74c3c;
+  color: #fff;
+}
+.btn-delete-all:hover {
+  background: #c0392b;
+}
+
+/* No-records text */
+.no-records {
+  text-align: center;
+  padding: 20px 0;
+  color: #777;
+}
+
+/* Toast container centered */
+#toast-container {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Toast style */
+.toast {
+  margin: 6px 0;
+  padding: 12px 20px;
+  border-radius: 6px;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s, transform 0.3s;
+  max-width: 80%;
+  text-align: center;
+  font-weight: 500;
+}
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.toast-success {
+  background: #28a745;
+}
+.toast-error {
+  background: #e74c3c;
+}
+
+/* in victims.css, below .btn-row-delete */
+
+.btn-row-edit {
+  background: transparent;
+  border: none;
+  color: #3498db;          /* a blue edit icon */
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  transition: color 0.2s;
+}
+.btn-row-edit:hover {
+  color: #21618c;
+}
+
+/* ensure the actions cell width is comfortable */
+.actions-cell {
+  text-align: center;
+  white-space: nowrap;
+}

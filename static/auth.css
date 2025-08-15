@@ -1,0 +1,85 @@
+/* static/auth.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body.auth-bg {
+  /* full-screen background image */
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../images/auth-bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Roboto', sans-serif;
+}
+
+.auth-card {
+  /* frosted-glass effect */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2.5rem;
+  border-radius: 1rem;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.auth-card h2 {
+  color: #3c009d;
+  margin-bottom: 1.5rem;
+}
+
+.auth-card .form-label {
+  font-weight: 500;
+}
+
+.auth-card .btn {
+  font-weight: 700;
+  padding: 0.75rem;
+  border-radius: 50px;
+}
+
+.auth-card .btn-primary {
+  background-color: #4c00b4;
+  border: none;
+}
+
+.auth-card .btn-primary:hover {
+  background-color: #3c009d;
+}
+
+.auth-card .btn-success {
+  background-color: #28a745;
+  border: none;
+}
+
+.auth-card .btn-success:hover {
+  background-color: #218838;
+}
+
+.auth-card .btn-warning {
+  background-color: #ffc107;
+  border: none;
+}
+
+.auth-card .btn-warning:hover {
+  background-color: #e0a800;
+}
+
+.auth-card a {
+  color: #4c00b4;
+  text-decoration: none;
+}
+
+.auth-card a:hover {
+  text-decoration: underline;
+}
+
+.alert {
+  margin-bottom: 1rem;
+}

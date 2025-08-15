@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Time Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='module2.css') }}" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fas fa-video"></i> Real-Time Object Detection</h1>
+    <div class="video-wrapper">
+      <img src="{{ url_for('video_feed') }}" alt="Live Feed" />
+    </div>
+    <button class="btn-back" onclick="location.href='{{ url_for('index') }}'">
+      <i class="fas fa-arrow-left"></i> Main Menu
+    </button>
+  </div>
+
+<script>
+  setInterval(() => {
+    fetch('/alert_status')
+      .then(res => res.json())
+      .then(data => {
+        if (data.alert) {
+          const label = data.label || 'Weapon';
+          const msg   = `🚨 ${label.charAt(0).toUpperCase()+label.slice(1)} detected! OK to acknowledge.`;
+          if (confirm(msg)) {
+            fetch('/trigger_alert', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ label })
+            })
+            .catch(() => console.error('Error sending /trigger_alert'));
+          }
+        }
+      })
+      .catch(err => console.error('Alert-status error', err));
+  }, 1000);
+</script>
+
+</body>
+</html>

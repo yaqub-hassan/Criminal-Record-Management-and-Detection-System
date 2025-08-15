@@ -1,0 +1,22 @@
+/* static/report.css */
+
+/* ensure navbar icons load */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+/* Body padding to avoid overlap */
+body {
+  padding-top: 0;
+  background: #f8f9fa;
+}
+
+/* Card titles */
+.card-title {
+  font-size: 1.1rem;
+}
+
+/* Alerts/day list inside card */
+.card-body ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ 'Edit Criminal Record' if victim else 'Add Criminal Record' }}</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Module-specific Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='module1.css') }}">
+</head>
+<body>
+  <div class="record-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <h1>
+      <i class="fas fa-user-plus"></i>
+      {{ 'Edit Criminal Record' if victim else 'Add Criminal Record' }}
+    </h1>
+
+    <form
+      class="record-form"
+      id="record-form"
+      method="post"
+      action="{{ url_for('edit_victim', vid=victim.id) if victim else url_for('module1') }}"
+    >
+      <div class="form-group">
+        <label for="victim-id">Victim ID *</label>
+        <input
+          type="text"
+          id="victim-id"
+          name="victim-id"
+          placeholder="e.g. VICTIM-0001"
+          required
+          value="{{ victim.victim_id if victim else '' }}"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="victim-name">Victim Name *</label>
+        <input
+          type="text"
+          id="victim-name"
+          name="victim-name"
+          placeholder="John Doe"
+          required
+          value="{{ victim.victim_name if victim else '' }}"
+        >
+      </div>
+
+      <div class="row">
+        <div class="form-group half">
+          <label for="registration-date">Registration Date *</label>
+          <input
+            type="date"
+            id="registration-date"
+            name="registration-date"
+            required
+            value="{{ victim.registration_date.strftime('%Y-%m-%d') if victim else '' }}"
+          >
+        </div>
+        <div class="form-group half">
+          <label for="date-of-birth">Date of Birth *</label>
+          <input
+            type="date"
+            id="date-of-birth"
+            name="date-of-birth"
+            required
+            value="{{ victim.date_of_birth.strftime('%Y-%m-%d') if victim else '' }}"
+          >
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group half">
+          <label for="email">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="john.doe@example.com"
+            required
+            value="{{ victim.email if victim else '' }}"
+          >
+        </div>
+        <div class="form-group half">
+          <label for="phone">Phone Number *</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="(+1) 555-123-4567"
+            required
+            value="{{ victim.phone if victim else '' }}"
+          >
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group half">
+          <label for="city">City *</label>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            placeholder="City of residence"
+            required
+            value="{{ victim.city if victim else '' }}"
+          >
+        </div>
+        <div class="form-group half">
+          <label for="country">Country *</label>
+          <input
+            type="text"
+            id="country"
+            name="country"
+            placeholder="Country of residence"
+            required
+            value="{{ victim.country if victim else '' }}"
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="other-details">Other Details</label>
+        <textarea
+          id="other-details"
+          name="other-details"
+          rows="4"
+          placeholder="Additional notes or context..."
+        >{{ victim.other_details if victim else '' }}</textarea>
+      </div>
+
+      <div class="button-row">
+        <button type="submit" class="btn-save" id="btn-save">
+          <i class="fas fa-save"></i>
+          {{ 'Update Record' if victim else 'Save Record' }}
+        </button>
+        <button
+          type="button"
+          class="btn-back"
+          onclick="location.href='{{ url_for('victims') if victim else url_for('index') }}'"
+        >
+          <i class="fas fa-arrow-left"></i>
+          Back
+        </button>
+      </div>
+
+      {% if not victim %}
+      <div class="show-row">
+        <button
+          type="button"
+          class="btn-show"
+          onclick="location.href='{{ url_for('victims') }}'"
+        >
+          <i class="fas fa-list"></i> Show All Victims
+        </button>
+      </div>
+      {% endif %}
+    </form>
+  </div>
+
+  <script>
+    // Show a quick alert on submission
+    document.getElementById('record-form').addEventListener('submit', function(e) {
+      const msg = "{{ 'Record updated successfully!' if victim else 'Record added successfully!' }}";
+      alert(msg);
+    });
+
+    // Flash fade‐out
+    window.onload = () => {
+      const flash = document.querySelector('.flash');
+      if (flash) setTimeout(() => flash.style.display = 'none', 3000);
+    };
+  </script>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

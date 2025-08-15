@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All Victims</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='victims.css') }}" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+<body>
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <div class="container">
+    <h1><i class="fas fa-users"></i> All Victims</h1>
+
+    <form class="search-form" method="post" action="{{ url_for('victims') }}">
+      <div class="form-group-inline">
+        <label for="search_id">Search by Victim ID</label>
+        <input
+          type="text"
+          id="search_id"
+          name="search_id"
+          placeholder="Enter Victim ID to search"
+          value="{{ search_id or '' }}"
+        />
+      </div>
+      <div class="button-row-inline">
+        <button type="submit" class="btn-search">
+          <i class="fas fa-search"></i> Search
+        </button>
+        <button type="button" class="btn-delete-all" onclick="deleteAll()">
+          <i class="fas fa-trash"></i> Delete All
+        </button>
+        <button
+          type="button"
+          class="btn-back"
+          onclick="location.href='{{ url_for('module1') }}'"
+        >
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+    </form>
+
+    <div class="victims-list">
+      <table>
+        <thead>
+  <tr>
+    <th>ID</th>
+    <th>Victim ID</th>
+    <th>Name</th>
+    <th>Registered</th>
+    <th>DOB</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>City</th>
+    <th>Country</th>
+    <th>Action</th> 
+  </tr>
+</thead>
+ <tbody>
+  {% for v in victims %}
+  <tr data-id="{{ v.id }}">
+    <td>{{ v.id }}</td>
+    <td>{{ v.victim_id }}</td>
+    <td>{{ v.victim_name }}</td>
+    <td>{{ v.registration_date.strftime('%Y-%m-%d') }}</td>
+    <td>{{ v.date_of_birth.strftime('%Y-%m-%d') }}</td>
+    <td>{{ v.email }}</td>
+    <td>{{ v.phone }}</td>
+    <td>{{ v.city }}</td>
+    <td>{{ v.country }}</td>
+    <td class="actions-cell">
+      <!-- Edit button -->
+      <button class="btn-row-edit" onclick="location.href='{{ url_for('edit_victim', vid=v.id) }}'">
+        <i class="fas fa-edit"></i>
+      </button>
+      <!-- Delete button -->
+      <button class="btn-row-delete" onclick="deleteVictim({{ v.id }})">
+        <i class="fas fa-trash"></i>
+      </button>
+    </td>
+  </tr>
+  {% else %}
+    <tr><td colspan="10" class="no-records">No records found.</td></tr>
+  {% endfor %}
+</tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // simple centered toast (auto-hide)
+    function showToast(msg, type='success') {
+      const tc = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = `toast toast-${type}`;
+      t.textContent = msg;
+      tc.appendChild(t);
+      requestAnimationFrame(() => t.classList.add('visible'));
+      setTimeout(() => {
+        t.classList.remove('visible');
+        t.addEventListener('transitionend', () => t.remove(), { once: true });
+      }, 2500);
+    }
+
+    function deleteVictim(id) {
+      if (!confirm('Delete this record?')) return;
+      fetch(`/delete_victim/${id}`, { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            showToast('Deleted successfully.');
+            const row = document.querySelector(`tr[data-id='${id}']`);
+            if (row) row.remove();
+          } else {
+            showToast(data.error || 'Failed to delete.', 'error');
+          }
+        })
+        .catch(() => showToast('Server error.', 'error'));
+    }
+
+    function deleteAll() {
+      if (!confirm('Delete ALL records?')) return;
+      fetch('/delete_all_victims', { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            showToast('All records deleted.');
+            setTimeout(() => location.reload(), 2600);
+          } else {
+            showToast('Failed to delete all.', 'error');
+          }
+        })
+        .catch(() => showToast('Server error.', 'error'));
+    }
+  </script>
+</body>
+</html>
